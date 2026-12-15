@@ -118,3 +118,5 @@ button.contour { padding:8px 16px; font-size:1.3rem; }
 .ecrit i:nth-child(3) { animation-delay:.3s; }
 @keyframes saute { 30% { translate:0 -5px; } }
 @media (prefers-reduced-motion: reduce) { .ecrit i { animation:none; } }
+.nom { display:none; font-weight:800; font-size:.8rem; opacity:.65; }
+.groupe .nom { display:block; }

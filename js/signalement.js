@@ -8,8 +8,8 @@ $('motifs').onclick = async (e) => {
   if (!motif || !actuel) return;
 
   const { d } = actuel;
-  const { error } = await db.rpc('signaler', { p_discussion: d.discussion_id, p_motif: motif });
+  const { error } = await db.rpc('signaler', { p_discussion: d.discussion_id, p_motif: motif, p_cible: cibleSignal?.slot ?? null });
   if (error) { $('alerte').textContent = error.message; return; }
   await fermerChat();
-  accueil(`Signalement envoyé. ${d.son_pseudo} est bloqué·e.`);
+  accueil(`Signalement envoyé. ${cibleSignal?.pseudo || d.son_pseudo} est bloqué·e.`);
 };

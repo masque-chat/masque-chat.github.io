@@ -26,6 +26,7 @@ function recevoir(chat, m) {
   if (chat !== actuel) return;
   if (chat.vus.has(m.id)) return afficherReactions(chat.vus.get(m.id), m);
   if (m.auteur === 0 && m.contenu === 'code') { chat.vus.set(m.id, null); return afficherCode(chat); }
+  if (m.auteur === 0 && m.contenu !== 'quitte') { chat.vus.set(m.id, null); return evenement(chat, m.contenu); }
   if (m.auteur === 0) { chat.vus.set(m.id, null); return partir(); }
 
   const el = document.createElement('div');
@@ -39,6 +40,13 @@ function recevoir(chat, m) {
   }
   const reac = document.createElement('span');
   reac.className = 'reac';
+  if (m.auteur !== chat.d.moi) {
+    const qui = document.createElement('small');
+    qui.className = 'nom';
+    qui.dataset.slot = m.auteur;
+    qui.textContent = noms[m.auteur] || '';
+    el.append(qui);
+  }
   if (m.vocal) ajouterLecteur(el, m.id);
   else el.append(document.createTextNode(m.contenu));
   el.append(reac);
@@ -106,7 +114,7 @@ function ouvrirChat(d) {
   const surveiller = () => {
     clearTimeout(chat.minuterie);
     chat.minuterie = setTimeout(() => {
-      if (chat === actuel && !canal.presenceState()[lui]) partir();
+      if (chat === actuel && !chat.d.groupe && !canal.presenceState()[lui]) partir();
     }, 12000);
   };
 

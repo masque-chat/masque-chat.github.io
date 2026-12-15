@@ -20,7 +20,7 @@ async function chercher() {
     await connecter();
     let repare = false;
     while (cherche) {
-      const { data, error } = await db.rpc('chercher_inconnu');
+      const { data, error } = await db.rpc('chercher_inconnu', { p_groupe: $('groupes').checked });
       // accès refusé : la connexion est abîmée, on la refait une fois
       if (error && error.code === '42501' && !repare) {
         repare = true;
