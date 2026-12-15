@@ -112,3 +112,9 @@ button.contour { padding:8px 16px; font-size:1.3rem; }
 #lien { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:14px; border-radius:28px; background:var(--noir); color:#fff; text-align:center; }
 #lien b { width:100%; color:var(--jaune); font-size:1.2rem; user-select:all; }
 #lien p { width:100%; margin:0; }
+.ecrit { display:flex; flex:none; gap:5px; padding:15px 18px; }
+.ecrit i { width:8px; height:8px; border-radius:50%; background:#8a8578; animation:saute 1s infinite; }
+.ecrit i:nth-child(2) { animation-delay:.15s; }
+.ecrit i:nth-child(3) { animation-delay:.3s; }
+@keyframes saute { 30% { translate:0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .ecrit i { animation:none; } }

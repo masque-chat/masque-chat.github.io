@@ -5,13 +5,15 @@ function ajouter(texte, classe) {
   const el = document.createElement('div');
   el.className = classe;
   el.textContent = texte;
-  $('messages').append(el);
+  if (m.auteur !== chat.d.moi) cacherEcrit();
+  $('messages').insertBefore(el, document.querySelector('.ecrit'));
   $('messages').scrollTop = $('messages').scrollHeight;
 }
 
 function partir() {
   if (!actuel || actuel.parti) return;
   actuel.parti = true;
+  cacherEcrit();
   fermerJeu();
   fermerBarre();
   ajouter(`${actuel.d.son_pseudo} a quitté la discussion`, 'note');
@@ -122,6 +124,7 @@ function ouvrirChat(d) {
   ajouter('Vous êtes connectés. Dis bonjour !', 'note');
 
   canal
+    .on('broadcast', { event: 'ecrit' }, () => montrerEcrit(chat))
     .on('broadcast', { event: 'jeu' }, ({ payload }) => jeuRecu(chat, payload))
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'discussion_id=eq.' + d.discussion_id },
       (p) => recevoir(chat, p.new))
